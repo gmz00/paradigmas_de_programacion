@@ -1,44 +1,42 @@
 class Personaje:
-    # 1. El constructor: Define cómo nace el personaje
-    def __init__(self, nombre, vida, mana):
+    def __init__(self, nombre, vida):
         self.nombre = nombre
         self.vida = vida
-        self.mana = mana
-        self.inventario = [] # Nace con el inventario vacío
-        print(f"Ha nacido {self.nombre} con {self.vida} HP.")
-
-    # 2. Un método simple
-    def agarrar_objeto(self, objeto):
-        self.inventario.append(objeto)
-        print(f"{self.nombre} agarró: {objeto}")
 
     def recibir_danio(self, cantidad):
         if self.vida > 0:
-            self.vida -=  cantidad
-            if self.vida <= 0:
-                self.vida = 0
-                print(f"{self.nombre}, murió")
-                
-            print(f"{self.nombre} recibio {cantidad} de daño, su vida actual es {self.vida}") 
+            self.vida -= cantidad
+            print(f"{self.nombre} recibió {cantidad} de daño. Vida: {self.vida}")
         else:
-            print(f"{self.nombre} no tiene hp")
+            print(f"{self.nombre} ya no tiene HP.")
 
+    def atacar(self, enemigo):
+        pass # La clase padre no hace nada, obliga a las hijas a definirlo
 
-# --- ZONA DE PRUEBAS (Fuera de la clase) ---
+# --- HERENCIA Y POLIMORFISMO ---
 
-# Instanciamos dos objetos distintos a partir del mismo molde
-jugador1 = Personaje("Lautaro", 100, 50)
-enemigo = Personaje("Orco", 300, 10)
+class Guerrero(Personaje):
+    def __init__(self, nombre, vida, fuerza):
+        super().__init__(nombre, vida) # Llama al __init__ del padre
+        self.fuerza = fuerza
 
-enemigo2 = Personaje("Ogro", 0, 10)
-enemigo3 = Personaje("Rada", 60, 10)
-enemigo4 = Personaje("Rata", 60, 10)
+    def atacar(self, enemigo): # Polimorfismo (Sobrescritura)
+        print(f"🗡️ {self.nombre} ataca con su espada a {enemigo.nombre}!")
+        enemigo.recibir_danio(self.fuerza * 5)
 
-# Usamos sus métodos
-jugador1.agarrar_objeto("Poción de vida")
-enemigo.agarrar_objeto("Hacha oxidada")
+class Mago(Personaje):
+    def __init__(self, nombre, vida, poder_magico):
+        super().__init__(nombre, vida)
+        self.poder_magico = poder_magico
 
-jugador1.recibir_danio(36)
-enemigo2.recibir_danio(36)
-enemigo3.recibir_danio(60)
-enemigo4.recibir_danio(70)
+    def atacar(self, enemigo): # Polimorfismo (Sobrescritura)
+        print(f"🔥 {self.nombre} lanza una bola de fuego a {enemigo.nombre}!")
+        enemigo.recibir_danio(self.poder_magico * 3)
+
+# --- ZONA DE PRUEBAS ---
+guerrero = Guerrero("Arturo", 150, 10)
+mago = Mago("Merlín", 80, 25)
+orco = Personaje("Orco Feo", 300)
+
+guerrero.atacar(orco)
+mago.atacar(orco)
