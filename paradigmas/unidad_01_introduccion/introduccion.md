@@ -80,7 +80,6 @@ En proyectos reales rara vez se programa todo desde cero; se utilizan **dependen
 
 
 
-
 ### 6. Profundización: Dependencias y el Ecosistema `uv`
 
 #### ¿Qué es exactamente una Dependencia / Librería?
